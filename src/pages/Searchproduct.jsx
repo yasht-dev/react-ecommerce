@@ -3,13 +3,12 @@ import { DataContext } from "../comp/Context";
 import Item from "../comp/Item"
 
 const SearchProduct = () => {
-  const { alldata, search, addToCart,} = useContext(DataContext);
+  const { alldata, search, addToCart, } = useContext(DataContext);
 
-  const filteredProducts =
- alldata.filter((item) =>
-        item.title.toLowerCase().includes(search.toLowerCase())
-      )
-    
+  const filteredProducts = alldata.filter((item) =>
+    item.title.toLowerCase().includes(search.toLowerCase())
+  )
+
 
   return (
     <div className="w-[100] md:w-[80%] flex flex-wrap m-auto py-15 p-3 gap-5 justify-around">

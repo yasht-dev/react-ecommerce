@@ -18,7 +18,17 @@ export const DataProvider = ({ children }) => {
         const res1 = await fetch("https://fakestoreapi.com/products");
         const data1 = await res1.json();
         setAllCategoryData(data1);
+      } catch (error) {
+        console.log(error);
+      }
+    };
 
+    fetchData();
+  }, []);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
 
         const res2 = await fetch(
           `https://fakestoreapi.com/products${category}`
@@ -124,7 +134,7 @@ export const DataProvider = ({ children }) => {
 
 
 
-  // login
+  // login toggel
 
 
   const [logintoggel, setLogintoggel] = useState(true);
